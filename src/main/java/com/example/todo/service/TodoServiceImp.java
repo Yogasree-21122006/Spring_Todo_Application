@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class TodoServiceImp implements TodoService {
@@ -46,6 +48,7 @@ public class TodoServiceImp implements TodoService {
     }
 
     @Override
+    @CachePut(cacheNames = "TodobyId", key = "#p0")
     public TodoModel updateTodoById(Long id, TodoRequest request) {
 
         TodoModel todo = todoRepository.findById(id)
@@ -55,10 +58,12 @@ public class TodoServiceImp implements TodoService {
         todo.setDescription(request.description());
         todo.setCompleted(request.completed() != null && request.completed());
 
-        return todoRepository.save(todo);
+        // flush pannina dhaan cache-ku pudhu updatedAt pogum
+        return todoRepository.saveAndFlush(todo);
     }
 
     @Override
+    @CacheEvict(cacheNames = "TodobyId", key = "#p0")
     public void deleteTodoById(Long id) {
 
         TodoModel todo = todoRepository.findById(id)
