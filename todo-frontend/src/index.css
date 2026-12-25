@@ -1,0 +1,67 @@
+:root {
+  --bg-sky: #9ec5fa;
+  --milk: #fcfbff;
+  --milk-pure: #ffffff;
+  --milk-soft: #f7f4fc;
+  --pink: #f19ce8;
+  --lavender: #bc9ce9;
+  --blue: #7ec4f5;
+  --purple: #8c5cc7;
+  --purple-dark: #7446b0;
+  --text-main: #2f2744;
+  --text-muted: #746b89;
+  --border-soft: #ece5f7;
+  --shadow-card:
+    0 24px 56px rgba(108, 86, 162, 0.16),
+    0 8px 20px rgba(126, 196, 245, 0.2);
+  --shadow-soft: 0 6px 18px rgba(114, 88, 168, 0.09);
+
+  --sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light;
+  color: var(--text-main);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(241, 156, 232, 0.38) 0%, transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(126, 196, 245, 0.42) 0%, transparent 36%),
+    radial-gradient(circle at 80% 90%, rgba(188, 156, 233, 0.28) 0%, transparent 40%),
+    linear-gradient(145deg, #d7e8ff 0%, #eef2ff 48%, #f8e8fb 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 18px 56px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
