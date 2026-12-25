@@ -7,13 +7,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import jakarta.persistence.PreUpdate;
 
-
 @Entity
 @Table(name = "todo")
-public class TodoModel {
+public class TodoModel implements Serializable{
+    private final static long serialCode=1l;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

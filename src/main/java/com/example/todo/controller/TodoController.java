@@ -1,5 +1,6 @@
 package com.example.todo.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -8,6 +9,11 @@ import org.springframework.http.HttpStatus;
 import com.example.todo.dto.TodoRequest;
 import com.example.todo.model.TodoModel;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.domain.PageRequest;
 
 import com.example.todo.service.TodoService;
 
@@ -48,6 +54,16 @@ public class TodoController {
     public ResponseEntity<Void> deleteTodoById(@PathVariable Long id) {
         todoService.deleteTodoById(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/pagination")
+    public ResponseEntity<Page<TodoModel>> pagination(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<TodoModel> todoPage = todoService.pagination(pageable);
+        return ResponseEntity.ok(todoPage);
+    }
+    @GetMapping("/page")
+    public ResponseEntity<Page<TodoModel>> pagination(@PageableDefault(page=0,size=5,sort="id",direction=Sort.Direction.ASC) Pageable pageable) {
+        return ResponseEntity.ok(todoService.pagination(pageable));
     }
     
 
